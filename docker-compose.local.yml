@@ -1,0 +1,14 @@
+services:
+  db:
+    restart: on-failure
+    image: postgres:17.6-bookworm
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_ROOT_PASSWORD}
+      POSTGRES_APP_USERNAME: ${POSTGRES_APP_USERNAME}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
+      POSTGRES_APP_DATABASE: ${POSTGRES_APP_DATABASE}
+    volumes:
+      - ./db_data:/var/lib/postgresql/data
+      - ./config/postgresql-init.sh:/docker-entrypoint-initdb.d/postgresql-init.sh
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
