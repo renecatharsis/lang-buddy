@@ -1,59 +1,63 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
-import { getPayload } from 'payload'
-import React from 'react'
-import { fileURLToPath } from 'url'
+import { BookOpen, Dumbbell, Play } from 'lucide-react'
+import { LoginForm } from '@/components/LoginForm'
+import { LogoutButton } from '@/components/LogoutButton'
+import { LinkButton, Panel, TopBar } from '@/components/ui'
+import { currentLearner } from '@/lib/currentLearner'
+import { findOpenQuiz, todayStats } from '@/practice/service'
 
-import config from '@/payload.config'
-import './styles.css'
+export const dynamic = 'force-dynamic'
+
+function Stat({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/60">
+      <div className="text-2xl font-semibold tabular-nums">{value}</div>
+      <div className="text-xs text-slate-500">{label}</div>
+    </div>
+  )
+}
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
+  const { payload, learner } = await currentLearner()
+  if (!learner) return <LoginForm />
 
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const now = new Date()
+  const [stats, openQuiz] = await Promise.all([todayStats(payload, learner.id, now), findOpenQuiz(payload, learner.id, now)])
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
+    <>
+      <TopBar right={<LogoutButton />}>
+        <span className="text-sm text-slate-500">{learner.email}</span>
+      </TopBar>
+
+      <h1 className="mb-4 text-3xl font-semibold">Привет! 👋</h1>
+
+      <Panel>
+        <h2 className="mb-3 font-semibold">Heute</h2>
+        <div className="grid grid-cols-2 gap-2">
+          <Stat label="Fällig" value={stats.dueNow} />
+          <Stat label="Neue Karten übrig" value={stats.newCardsLeft} />
+          <Stat label="Quizze abgeschlossen" value={stats.quizzesCompleted} />
+          <Stat
+            label={`Erfolgsquote (${stats.quizReviews} Antworten)`}
+            value={stats.successRate === null ? '–' : `${Math.round(stats.successRate * 100)} %`}
           />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
         </div>
+        {stats.extraReviews > 0 && (
+          <p className="mt-3 text-xs text-slate-500">Dazu {stats.extraReviews} Antworten in der Extra-Übung (zählen nicht zur Quote).</p>
+        )}
+      </Panel>
+
+      <div className="mt-auto space-y-3 pt-6">
+        <LinkButton href="/quiz">
+          <Play className="mr-2 size-5" /> {openQuiz ? 'Quiz fortsetzen' : 'Quiz starten'}
+        </LinkButton>
+        <LinkButton href="/extra" variant="secondary">
+          <Dumbbell className="mr-2 size-5" /> Extra-Übung
+        </LinkButton>
+        <LinkButton href="/artikel" variant="secondary">
+          <BookOpen className="mr-2 size-5" /> Nachschlagen
+        </LinkButton>
       </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+    </>
   )
 }
