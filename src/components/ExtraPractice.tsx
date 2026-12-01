@@ -87,7 +87,7 @@ export function ExtraPractice() {
     return (
       <>
         <TopBar>{back}</TopBar>
-        <p className="m-auto text-slate-500">Lädt …</p>
+        <p className="m-auto text-muted">Lädt …</p>
       </>
     )
   }
@@ -115,7 +115,7 @@ export function ExtraPractice() {
         <TopBar>{back}</TopBar>
         <Panel className="my-auto space-y-4 text-center">
           <p className="text-lg font-semibold">Mach zuerst ein Quiz</p>
-          <p className="text-slate-500">
+          <p className="text-muted">
             In der Extra-Übung kommen nur Karten vor, die du schon im Quiz hattest und die gerade nicht fällig sind.
           </p>
           <LinkButton href="/quiz">Quiz starten</LinkButton>
@@ -138,7 +138,7 @@ export function ExtraPractice() {
         </span>
       </TopBar>
       <CardFace key={`${card.key}-${stats.total}`} card={card} revealed={revealed} onReveal={() => setRevealed(true)} onGrade={grade} />
-      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
+      {pending > 0 && <p className="mt-3 text-center text-xs text-muted">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
     </>
   )
 }

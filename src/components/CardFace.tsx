@@ -20,7 +20,7 @@ function AudioButton({ url }: { url: string | null }) {
       type="button"
       onClick={() => playAudio(url)}
       aria-label="Aussprache anhören"
-      className="inline-flex size-12 items-center justify-center rounded-full bg-slate-100 text-accent hover:bg-slate-200 active:scale-95 dark:bg-slate-800 dark:hover:bg-slate-700"
+      className="inline-flex size-12 items-center justify-center rounded-full bg-inset text-accent hover:bg-line active:scale-95"
     >
       <Volume2 className="size-6" />
     </button>
@@ -48,29 +48,29 @@ export function CardFace({ card, revealed, onReveal, onGrade, badge }: Props) {
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-3xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-        <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-slate-500 uppercase">
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 rounded-3xl bg-surface p-6 text-center shadow-sm ring-1 ring-line">
+        <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted uppercase">
           <span>{DIRECTION_LABEL[card.direction]}</span>
-          {badge && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{badge}</span>}
+          {badge && <span className="rounded-full bg-warn px-2 py-0.5 text-on-warn">{badge}</span>}
         </div>
 
         <p lang={isRecognition ? 'ru' : 'de'} className="text-4xl leading-tight font-semibold break-words">
           {prompt}
         </p>
-        {word.hint && <p className="text-slate-500">({word.hint})</p>}
+        {word.hint && <p className="text-muted">({word.hint})</p>}
         {isRecognition && <AudioButton url={word.audioUrl} />}
 
         {revealed && (
-          <div className="mt-2 flex w-full flex-col items-center gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
+          <div className="mt-2 flex w-full flex-col items-center gap-3 border-t border-line pt-5">
             <p lang={isRecognition ? 'de' : 'ru'} className="text-3xl leading-tight font-semibold text-accent break-words">
               {answer}
             </p>
-            <p className="font-mono text-lg text-slate-600 dark:text-slate-300">{word.transcription}</p>
+            <p className="font-mono text-lg text-muted">{word.transcription}</p>
             {!isRecognition && <AudioButton url={word.audioUrl} />}
             {(word.exampleRu || word.exampleDe) && (
-              <div className="w-full rounded-2xl bg-slate-50 p-3 text-left text-sm dark:bg-slate-800/60">
+              <div className="w-full rounded-2xl bg-inset p-3 text-left text-sm">
                 {word.exampleRu && <p lang="ru">{word.exampleRu}</p>}
-                {word.exampleDe && <p className="text-slate-500">{word.exampleDe}</p>}
+                {word.exampleDe && <p className="text-muted">{word.exampleDe}</p>}
               </div>
             )}
             {word.articles.length > 0 && (
@@ -80,7 +80,7 @@ export function CardFace({ card, revealed, onReveal, onGrade, badge }: Props) {
                     key={article.id}
                     type="button"
                     onClick={() => setArticleId(article.id)}
-                    className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-sm hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700"
+                    className="inline-flex items-center gap-1 rounded-full bg-inset px-3 py-1 text-sm hover:bg-line"
                   >
                     <BookOpen className="size-4" /> {article.title}
                   </button>

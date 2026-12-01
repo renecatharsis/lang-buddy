@@ -39,20 +39,20 @@ export function ArticleDialog({ articleId, onClose }: Props) {
     <dialog
       ref={dialog}
       onClose={onClose}
-      className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md rounded-3xl bg-white p-0 text-slate-900 backdrop:bg-black/50 dark:bg-slate-900 dark:text-slate-100"
+      className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md rounded-3xl bg-surface p-0 text-ink backdrop:bg-black/50"
     >
       <div className="flex max-h-[85dvh] flex-col">
         <div className="overflow-y-auto p-5">
-          {state.status === 'loading' && <p className="text-slate-500">Lädt …</p>}
+          {state.status === 'loading' && <p className="text-muted">Lädt …</p>}
           {state.status === 'error' && <p>Der Artikel konnte nicht geladen werden. Bist du offline?</p>}
           {state.status === 'ready' && (
-            <article className="prose prose-slate dark:prose-invert">
+            <article className="prose">
               <h2 className="mt-0">{state.title}</h2>
               <RichText data={state.content} />
             </article>
           )}
         </div>
-        <div className="border-t border-slate-200 p-3 dark:border-slate-800">
+        <div className="border-t border-line p-3">
           <Button variant="secondary" onClick={() => dialog.current?.close()}>
             Schließen
           </Button>

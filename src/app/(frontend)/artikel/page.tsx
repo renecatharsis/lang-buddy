@@ -28,7 +28,7 @@ export default async function ArticlesPage() {
       <h1 className="mb-4 text-3xl font-semibold">Nachschlagen</h1>
       <AlphabetPanel letters={alphabet.letters ?? []} />
       {docs.length === 0 ? (
-        <p className="text-slate-500">Noch keine Artikel vorhanden.</p>
+        <p className="text-muted">Noch keine Artikel vorhanden.</p>
       ) : (
         <ArticleList
           categories={ARTICLE_CATEGORIES.map((c) => ({ value: c.value, label: c.label }))}

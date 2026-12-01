@@ -10,9 +10,9 @@ export const dynamic = 'force-dynamic'
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/60">
+    <div className="rounded-2xl bg-inset p-3">
       <div className="text-2xl font-semibold tabular-nums">{value}</div>
-      <div className="text-xs text-slate-500">{label}</div>
+      <div className="text-xs text-muted">{label}</div>
     </div>
   )
 }
@@ -27,7 +27,7 @@ export default async function HomePage() {
   return (
     <>
       <TopBar right={<LogoutButton />}>
-        <span className="text-sm text-slate-500">{learner.email}</span>
+        <span className="text-sm text-muted">{learner.email}</span>
       </TopBar>
 
       <h1 className="mb-4 text-3xl font-semibold">Привет! 👋</h1>
@@ -44,7 +44,7 @@ export default async function HomePage() {
           />
         </div>
         {stats.extraReviews > 0 && (
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-muted">
             Dazu {stats.extraReviews} {plural(stats.extraReviews, 'Antwort', 'Antworten')} in der Extra-Übung (
             {plural(stats.extraReviews, 'zählt', 'zählen')} nicht zur Quote).
           </p>

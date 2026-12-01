@@ -116,7 +116,7 @@ export function QuizRunner() {
     return (
       <>
         <TopBar>{back}</TopBar>
-        <p className="m-auto text-slate-500">Quiz wird vorbereitet …</p>
+        <p className="m-auto text-muted">Quiz wird vorbereitet …</p>
       </>
     )
   }
@@ -127,7 +127,7 @@ export function QuizRunner() {
         <TopBar>{back}</TopBar>
         <Panel className="my-auto space-y-4 text-center">
           <p className="text-lg font-semibold">Offline – bitte später nochmal</p>
-          <p className="text-slate-500">
+          <p className="text-muted">
             {phase.name === 'unsaved'
               ? `${phase.pending} ${plural(phase.pending, 'Antwort ist', 'Antworten sind')} noch nicht gespeichert. Ein neues Quiz startet erst, wenn sie gespeichert ${plural(phase.pending, 'ist', 'sind')}.`
               : 'Für den Start eines Quiz brauchst du eine Verbindung.'}
@@ -151,7 +151,7 @@ export function QuizRunner() {
         <TopBar>{back}</TopBar>
         <Panel className="my-auto space-y-4 text-center">
           <p className="text-2xl">Heute nichts mehr fällig 🎉</p>
-          <p className="text-slate-500">Alle fälligen Karten sind erledigt und die neuen Karten für heute aufgebraucht.</p>
+          <p className="text-muted">Alle fälligen Karten sind erledigt und die neuen Karten für heute aufgebraucht.</p>
           <LinkButton href="/extra">Extra-Übung</LinkButton>
           <LinkButton href="/" variant="secondary">
             Zum Start
@@ -167,12 +167,12 @@ export function QuizRunner() {
         <TopBar>{back}</TopBar>
         <Panel className="my-auto space-y-4 text-center">
           <p className="text-2xl font-semibold">Quiz geschafft! 🎉</p>
-          <p className="text-slate-500">
+          <p className="text-muted">
             {progress?.total} {plural(progress?.total ?? 0, 'Karte', 'Karten')}
             {progress && progress.reasks > 0 ? `, davon ${progress.reasks} wiederholt` : ''}.
           </p>
           {pending > 0 && (
-            <div className="space-y-3 rounded-2xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
+            <div className="space-y-3 rounded-2xl bg-warn p-4 text-on-warn">
               <p>
                 {pending} {plural(pending, 'Antwort konnte', 'Antworten konnten')} noch nicht gespeichert werden. Sie{' '}
                 {plural(pending, 'wird', 'werden')} automatisch erneut gesendet.
@@ -202,10 +202,10 @@ export function QuizRunner() {
       >
         <span className="text-sm font-medium tabular-nums">
           {Math.min(progress.answered + (progress.nextIsReask ? 0 : 1), progress.total)} / {progress.total}
-          {progress.reasks > 0 && <span className="text-slate-500"> +{progress.reasks}</span>}
+          {progress.reasks > 0 && <span className="text-muted"> +{progress.reasks}</span>}
         </span>
       </TopBar>
-      <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+      <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-line">
         <div
           className="h-full rounded-full bg-accent transition-all"
           style={{
@@ -221,7 +221,7 @@ export function QuizRunner() {
         onGrade={grade}
         badge={progress.nextIsReask ? 'Wiederholung' : undefined}
       />
-      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
+      {pending > 0 && <p className="mt-3 text-center text-xs text-muted">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
     </>
   )
 }

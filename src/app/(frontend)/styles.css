@@ -1,12 +1,46 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+/* Colour scheme "Garten": colour roles that switch between light and dark mode on their own. */
 @theme {
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-accent: oklch(0.55 0.17 255);
-  --color-accent-strong: oklch(0.48 0.18 255);
-  --color-good: oklch(0.6 0.15 150);
-  --color-bad: oklch(0.6 0.18 25);
+  --color-canvas: #e4e0d0;
+  --color-surface: #eeebdf;
+  --color-inset: #dcd7c4;
+  --color-ink: #232b21;
+  --color-muted: #535b4b;
+  --color-line: #cfc9b3;
+  --color-line-strong: #a39d86;
+  --color-accent: #3f5e45;
+  --color-accent-strong: #324c37;
+  --color-on-accent: #f3f1e7;
+  --color-good: #4a6a3e;
+  --color-on-good: #ffffff;
+  --color-bad: #944542;
+  --color-on-bad: #ffffff;
+  --color-warn: #ecdcae;
+  --color-on-warn: #5a4313;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #1a1e19;
+    --color-surface: #232922;
+    --color-inset: #2c332a;
+    --color-ink: #dcdccf;
+    --color-muted: #9da291;
+    --color-line: #343c32;
+    --color-line-strong: #4f5a4a;
+    --color-accent: #8fa877;
+    --color-accent-strong: #a3b88c;
+    --color-on-accent: #161c12;
+    --color-good: #7f9c69;
+    --color-on-good: #141a10;
+    --color-bad: #c88480;
+    --color-on-bad: #22100f;
+    --color-warn: #3a3320;
+    --color-on-warn: #e6d3a0;
+  }
 }
 
 :root {
@@ -20,5 +54,22 @@ body {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  @apply bg-canvas text-ink antialiased;
+}
+
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-muted);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-muted);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-line);
+  --tw-prose-captions: var(--color-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-th-borders: var(--color-line-strong);
+  --tw-prose-td-borders: var(--color-line);
 }

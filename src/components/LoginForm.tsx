@@ -33,7 +33,7 @@ export function LoginForm() {
   return (
     <Panel className="my-auto">
       <h1 className="text-2xl font-semibold">Lang Buddy</h1>
-      <p className="mt-1 text-slate-500">Russisch lernen. Mit welcher E-Mail-Adresse übst du?</p>
+      <p className="mt-1 text-muted">Russisch lernen. Mit welcher E-Mail-Adresse übst du?</p>
       <form onSubmit={submit} className="mt-5 space-y-3">
         <input
           type="email"
@@ -43,14 +43,14 @@ export function LoginForm() {
           placeholder="du@example.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-2xl border border-slate-300 bg-transparent px-4 py-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 dark:border-slate-700"
+          className="w-full rounded-2xl border border-line-strong bg-transparent px-4 py-3 text-base outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
         />
         {error && <p className="text-sm text-bad">{error}</p>}
         <Button type="submit" disabled={busy}>
           {busy ? 'Einen Moment …' : 'Los geht’s'}
         </Button>
       </form>
-      <p className="mt-4 text-xs text-slate-500">Kein Passwort nötig. Dieses Gerät merkt sich deine Adresse.</p>
+      <p className="mt-4 text-xs text-muted">Kein Passwort nötig. Dieses Gerät merkt sich deine Adresse.</p>
     </Panel>
   )
 }

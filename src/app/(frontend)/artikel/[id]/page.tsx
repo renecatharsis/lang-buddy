@@ -24,18 +24,18 @@ export default async function ArticlePage({ params }: { params: Promise<{ id: st
           <ArrowLeft className="size-4" /> Nachschlagen
         </LinkButton>
       </TopBar>
-      <article className="prose prose-slate max-w-none dark:prose-invert">
-        <p className="text-sm font-semibold tracking-wide text-slate-500 uppercase">{category}</p>
+      <article className="prose max-w-none">
+        <p className="text-sm font-semibold tracking-wide text-muted uppercase">{category}</p>
         <h1>{article.title}</h1>
         <RichText data={article.content} />
       </article>
       {words.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-2 text-sm font-semibold tracking-wide text-slate-500 uppercase">Wörter dazu</h2>
+          <h2 className="mb-2 text-sm font-semibold tracking-wide text-muted uppercase">Wörter dazu</h2>
           <ul className="flex flex-wrap gap-2">
             {words.map((word) => (
-              <li key={word.id} className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                <span lang="ru">{word.russian}</span> <span className="text-slate-500">· {word.german}</span>
+              <li key={word.id} className="rounded-full bg-surface px-3 py-1 text-sm ring-1 ring-line">
+                <span lang="ru">{word.russian}</span> <span className="text-muted">· {word.german}</span>
               </li>
             ))}
           </ul>
