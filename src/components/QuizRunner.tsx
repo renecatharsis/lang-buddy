@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { preloadAudio } from '@/lib/audioCache'
+import { plural } from '@/lib/plural'
 import { flushReviews, NotSignedInError, onPendingChange, submitReview } from '@/lib/reviewQueue'
 import { quizProgress, type QuizAnswer } from '@/practice/quizProgress'
 import type { QuizView } from '@/practice/service'
@@ -128,7 +129,7 @@ export function QuizRunner() {
           <p className="text-lg font-semibold">Offline – bitte später nochmal</p>
           <p className="text-slate-500">
             {phase.name === 'unsaved'
-              ? `${phase.pending} Antwort(en) sind noch nicht gespeichert. Ein neues Quiz startet erst, wenn sie gespeichert sind.`
+              ? `${phase.pending} ${plural(phase.pending, 'Antwort ist', 'Antworten sind')} noch nicht gespeichert. Ein neues Quiz startet erst, wenn sie gespeichert ${plural(phase.pending, 'ist', 'sind')}.`
               : 'Für den Start eines Quiz brauchst du eine Verbindung.'}
           </p>
           <Button
@@ -167,12 +168,15 @@ export function QuizRunner() {
         <Panel className="my-auto space-y-4 text-center">
           <p className="text-2xl font-semibold">Quiz geschafft! 🎉</p>
           <p className="text-slate-500">
-            {progress?.total} Karten
+            {progress?.total} {plural(progress?.total ?? 0, 'Karte', 'Karten')}
             {progress && progress.reasks > 0 ? `, davon ${progress.reasks} wiederholt` : ''}.
           </p>
           {pending > 0 && (
             <div className="space-y-3 rounded-2xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">
-              <p>{pending} Antwort(en) konnten noch nicht gespeichert werden. Sie werden automatisch erneut gesendet.</p>
+              <p>
+                {pending} {plural(pending, 'Antwort konnte', 'Antworten konnten')} noch nicht gespeichert werden. Sie{' '}
+                {plural(pending, 'wird', 'werden')} automatisch erneut gesendet.
+              </p>
               <Button variant="secondary" onClick={() => void retry()} disabled={retrying}>
                 {retrying ? 'Sende …' : 'Erneut versuchen'}
               </Button>
@@ -217,7 +221,7 @@ export function QuizRunner() {
         onGrade={grade}
         badge={progress.nextIsReask ? 'Wiederholung' : undefined}
       />
-      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} Antwort(en) warten auf Verbindung …</p>}
+      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
     </>
   )
 }

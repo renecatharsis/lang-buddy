@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { preloadAudio } from '@/lib/audioCache'
+import { plural } from '@/lib/plural'
 import { onPendingChange, submitReview } from '@/lib/reviewQueue'
 import { nextExtraCard } from '@/practice/extraPractice'
 import type { CardView } from '@/practice/service'
@@ -137,7 +138,7 @@ export function ExtraPractice() {
         </span>
       </TopBar>
       <CardFace key={`${card.key}-${stats.total}`} card={card} revealed={revealed} onReveal={() => setRevealed(true)} onGrade={grade} />
-      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} Antwort(en) warten auf Verbindung …</p>}
+      {pending > 0 && <p className="mt-3 text-center text-xs text-slate-500">{pending} {plural(pending, 'Antwort wartet', 'Antworten warten')} auf Verbindung …</p>}
     </>
   )
 }

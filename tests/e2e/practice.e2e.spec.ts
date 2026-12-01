@@ -102,7 +102,7 @@ test.describe('Practising', () => {
     await shot('06-done')
 
     await page.getByRole('link', { name: 'Zum Start' }).click()
-    await expect(page.getByText('Quizze abgeschlossen')).toBeVisible()
+    await expect(page.getByText('Quiz abgeschlossen')).toBeVisible()
     await shot('07-home-after')
 
     await page.getByRole('link', { name: /Nachschlagen/ }).click()
