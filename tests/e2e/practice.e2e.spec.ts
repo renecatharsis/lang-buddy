@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { getPayload, type Payload } from 'payload'
 import config from '../../src/payload.config.js'
+import { ALPHABET_SEED } from '../../src/globals/alphabetSeed.js'
 
 const BASE = process.env.E2E_URL ?? 'http://localhost:3000'
 const SHOTS = process.env.E2E_SCREENSHOTS
@@ -56,6 +57,10 @@ test.describe('Practising', () => {
       },
     })
     articleId = article.id
+
+    // Migrations seed the Alphabet; a dev database created by schema push starts empty.
+    const alphabet = await payload.findGlobal({ slug: 'alphabet' })
+    if (!alphabet.letters?.length) await payload.updateGlobal({ slug: 'alphabet', data: { letters: ALPHABET_SEED } })
   })
 
   test.afterAll(async () => {
@@ -106,6 +111,10 @@ test.describe('Practising', () => {
     await shot('07-home-after')
 
     await page.getByRole('link', { name: /Nachschlagen/ }).click()
+    await page.getByText('Alphabet', { exact: true }).click()
+    const zhe = page.getByRole('listitem').filter({ hasText: 'Ж ж' })
+    await expect(zhe).toContainText('Sch (stimmhaft)')
+    await shot('08-alphabet')
     await page.getByPlaceholder('Suchen …').fill('собака')
     await page.getByRole('link', { name: `Akanje ${run}` }).click()
     await expect(page.getByText('Unbetontes о wird wie a gesprochen')).toBeVisible()

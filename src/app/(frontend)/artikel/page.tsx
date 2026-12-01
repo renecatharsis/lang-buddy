@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { ArrowLeft } from 'lucide-react'
 import { getPayload } from 'payload'
+import { AlphabetPanel } from '@/components/AlphabetPanel'
 import { ArticleList } from '@/components/ArticleList'
 import { LinkButton, TopBar } from '@/components/ui'
 import { ARTICLE_CATEGORIES } from '@/collections/Articles'
@@ -11,7 +12,10 @@ export const metadata = { title: 'Nachschlagen – Lang Buddy' }
 
 export default async function ArticlesPage() {
   const payload = await getPayload({ config })
-  const { docs } = await payload.find({ collection: 'articles', pagination: false, depth: 0, sort: 'title' })
+  const [{ docs }, alphabet] = await Promise.all([
+    payload.find({ collection: 'articles', pagination: false, depth: 0, sort: 'title' }),
+    payload.findGlobal({ slug: 'alphabet', depth: 0 }),
+  ])
   const labels = new Map<string, string>(ARTICLE_CATEGORIES.map((c) => [c.value, c.label]))
 
   return (
@@ -22,6 +26,7 @@ export default async function ArticlesPage() {
         </LinkButton>
       </TopBar>
       <h1 className="mb-4 text-3xl font-semibold">Nachschlagen</h1>
+      <AlphabetPanel letters={alphabet.letters ?? []} />
       {docs.length === 0 ? (
         <p className="text-slate-500">Noch keine Artikel vorhanden.</p>
       ) : (

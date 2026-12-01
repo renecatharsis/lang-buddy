@@ -52,6 +52,13 @@ _Avoid_: Note, rule, nitbit, tidbit, post, page
 The kind of an **Article**: *Grammatik* (grammar rules), *Aussprache* (general pronunciation rules) or *Wissenswertes* (curiosities and tidbits).
 _Avoid_: Type, tag, section
 
+**Alphabet**:
+The ordered list of all **Letters**, curated by an **Editor** and shown to **Learners** above the **Articles**.
+
+**Letter**:
+One Cyrillic letter, written as its uppercase and lowercase form ("Ж ж"), with its German equivalent: a sound, optionally with a note ("Sch (stimmhaft)"), or a name ("Härtezeichen").
+_Avoid_: Character, Buchstabe (fine in the German UI, not as a term)
+
 ### Practice
 
 **Review**:
@@ -104,6 +111,7 @@ _Avoid_: Free practice, cram mode, bonus round
 - The success rate counts only **Quiz** **Reviews**; **Extra Practice** would inflate it
 - An **Article** may be related to any number of **Words**; a **Card** shows links to its **Word**'s related **Articles** on the answer side
 - General pronunciation rules live in **Articles** (*Aussprache*), never on individual **Words** — a **Word** only carries its **Transcription**
+- There is exactly one **Alphabet**; the order of its **Letters** is the order **Learners** see
 - An **Editor** is not automatically a **Learner** — practising requires a separate **Learner** identity
 
 ## Flagged ambiguities

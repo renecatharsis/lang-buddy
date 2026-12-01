@@ -105,8 +105,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    alphabet: Alphabet;
+  };
+  globalsSelect: {
+    alphabet: AlphabetSelect<false> | AlphabetSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -620,6 +624,41 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alphabet".
+ */
+export interface Alphabet {
+  id: number;
+  letters?:
+    | {
+        letter: string;
+        /**
+         * Laut, bei Bedarf mit Hinweis in Klammern (z. B. „E (offen)“), oder ein Name wie „Härtezeichen“.
+         */
+        german: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "alphabet_select".
+ */
+export interface AlphabetSelect<T extends boolean = true> {
+  letters?:
+    | T
+    | {
+        letter?: T;
+        german?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

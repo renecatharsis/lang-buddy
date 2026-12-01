@@ -14,6 +14,7 @@ import { Quizzes } from './collections/Quizzes'
 import { Reviews } from './collections/Reviews'
 import { Users } from './collections/Users'
 import { Words } from './collections/Words'
+import { Alphabet } from './globals/Alphabet'
 import { practiceEndpoints } from './endpoints/practice'
 import { migrations } from './migrations'
 
@@ -31,6 +32,7 @@ export default buildConfig({
     },
   },
   collections: [Words, Articles, Audio, Media, Learners, Quizzes, Reviews, CardStates, Users],
+  globals: [Alphabet],
   endpoints: practiceEndpoints,
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
